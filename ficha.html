@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Ficha de Controle - Psicologia</title>
+  <link rel="stylesheet" href="style.css">
+    <style>
+
+    /* Container central */
+    .container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: start;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    /* Ficha A4 */
+    .ficha {
+      width: 210mm;
+      min-height: 297mm;
+      background: white;
+      padding: 20mm;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2, h3 {
+      text-align: center;
+      margin: 5px 0;
+    }
+
+    .linha {
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .linha label {
+      font-weight: bold;
+    }
+    .input-underline {
+      border: none;
+      border-bottom: 1px solid #000;
+      outline: none;
+      font-size: 14px;
+      padding: 2px 4px;
+      background: transparent;
+    }
+
+    /* Assinatura */
+    .assinatura {
+      margin-top: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+    .assinatura-box {
+      width: 24rem;
+      height: 40px;
+      border-bottom: 1px solid #000;
+    }
+    #assinatura-box {
+      margin-top: 0.5rem;
+      text-align: center;
+    }
+    .nome {
+      text-align: center;
+      margin-top: 4px;
+      margin-bottom: 2px;
+    }
+
+    /* Tabela */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 30px;
+      font-size: 12px;
+    }
+    th, td {
+      border: 1px solid #000;
+      padding: 6px;
+      text-align: center;
+      height: 25px;
+    }
+
+    #responsavelBloco p {
+      margin-top: 20px;
+      font-size: 12px;
+      text-align: justify;
+    }
+    </style>
+</head>
+<body>
+    <header>
+    <h1>Clínica Integra</h1>
+    <p>Ficha de Cadastro</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Início</a>
+    <a href="lista_clientes.html">Lista de Pacientes</a>
+    <a href="novo_cliente.html">Cadastrar Novo Paciente</a>    
+    <a onclick="gerarPDF()">Gerar PDF</a>
+  </nav>
+
+  <div class="container">
+    <div class="ficha" id="ficha">
+      <h2 style="margin-bottom: 15px;">CLINICA PSICOLOGICA INTEGRA</h2>
+      <h3>FICHA DE CONTROLE DE ATENDIMENTO</h3>
+        <section style="margin-top: 4rem;">
+            <div class="linha">
+                <label>Nome:</label>
+                <input type="text" id="nomeClienteInput" class="input-underline" style="margin-right: 20px; width: 280px;">
+                <label>CPF:</label>
+                <input type="text" class="input-underline" style="width:150px;">
+            </div>
+            <div class="linha">
+                <label>Nascimento:</label><input type="date" class="input-underline" style="width:100px; margin-right: 20px;">
+                <label>Profissão:</label><input type="text" class="input-underline" style="width: 380px;">
+            </div>
+            <div class="linha">
+                <label>Mãe:</label>
+                <input type="text" class="input-underline" style="margin-right: 20px; width: 280px;">
+                <label>Pai:</label>
+                <input type="text" class="input-underline" style="width: 280px;">
+            </div>
+            
+            <div class="linha">
+                <label>Endereço:</label>
+                <input type="text" class="input-underline" style="width: 280px; margin-right: 20px;">
+                 <label>Celular:</label>
+                <input type="text" class="input-underline" style="width:130px;">
+            </div>
+        </section>
+
+        <section style="margin-top: 30px;">
+            <div class="linha">
+                <label>Contato de Emergência 1:</label>
+                <input type="text" class="input-underline"  style="width: 280px; margin-right: 20px;">
+                <label>Telefone:</label>
+                <input type="text" class="input-underline" style="width:130px;">
+            </div>
+            <div class="linha">
+                <label>Contato de Emergência 2:</label>
+                <input type="text" class="input-underline"  style="width: 280px; margin-right: 20px;">
+                <label>Telefone:</label>
+                <input type="text" class="input-underline" style="width:130px;">
+            </div>
+        </section>
+        
+        <section id="responsavelBloco" style="margin-top: 30px;">
+            <div class="linha">
+                <label>Responsável:</label>
+                <input type="text" id="responsavelInput" class="input-underline" style="width: 280px; margin-right: 20px;">
+                <label>CPF:</label>
+                <input type="text" class="input-underline" style="width:150px;">
+            </div>
+            <div class="linha">
+                <label>Telefone:</label>
+                <input type="text" class="input-underline" style="width:130px;"> 
+            </div>
+
+        
+
+      <p>
+        O cliente compromete-se a pagar a 1ª sessão no ato desta e as demais conforme combinado,
+        facilitando, assim, o controle de pagamento. Responsabiliza-se financeiramente pelo horário assumido
+        em caso de falta.
+      </p>
+        </section>        
+      <div class="assinatura">
+        <div>
+            
+          <div id="assinatura-box" class="assinatura-box" ></div>
+          <p class="nome" style="text-align: center;"><span id="nomeAtendenteExibido" >Assinatura</span></p>
+        </div>
+        <div class="linha">
+            <label>Rio Verde</label>
+            <input type="text" id="dataAtual"  style="width:150px; border: none;">
+        </div>
+      </div>
+        <div class="linha" style="margin-top: 20px;">
+            <label>Psicólogo(a):</label>
+            <input type="text" class="input-underline" style="width: 300px;">
+        </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Data da sessão</th>
+            
+            <th>Controle de Pagamento<br>Dinheiro – Convênio – CH. Nº</th>
+            <th>Assinatura do Cliente</th>
+            <th>Visto do Terap.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr> 
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+    async function gerarPDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF('p', 'mm', 'a4');
+      const ficha = document.getElementById('ficha');
+
+      const canvas = await html2canvas(ficha, { scale: 2 });
+      const imgData = canvas.toDataURL('image/png');
+      const imgProps = doc.getImageProperties(imgData);
+      const pdfWidth = doc.internal.pageSize.getWidth();
+      const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+
+      doc.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+      doc.save('ficha-controle.pdf');
+    }
+
+    const responsavelInput = document.getElementById('responsavelInput');
+  const nomeClienteInput = document.getElementById('nomeClienteInput');
+  const nomeAtendenteExibido = document.getElementById('nomeAtendenteExibido');
+  const dataAtual = document.getElementById('dataAtual');
+  const responsavelBloco = document.getElementById('responsavelBloco');
+
+  function atualizarAssinatura() {
+      if (responsavelInput.value.trim() !== '') {
+          nomeAtendenteExibido.textContent = responsavelInput.value;
+      } else if (nomeClienteInput.value.trim() !== '') {
+          nomeAtendenteExibido.textContent = nomeClienteInput.value;
+      } else {
+          nomeAtendenteExibido.textContent = 'Assinatura';
+      }
+  }
+
+  responsavelInput.addEventListener('input', atualizarAssinatura);
+  nomeClienteInput.addEventListener('input', atualizarAssinatura);
+
+  // Preencher data automaticamente
+    const hoje = new Date();
+    const dia = String(hoje.getDate()).padStart(2, '0');
+    const mes = String(hoje.getMonth() + 1).padStart(2, '0');
+    const ano = hoje.getFullYear();
+    const dataFormatada = `${dia}/${mes}/${ano}`;
+    dataAtual.value = dataFormatada;
+
+  async function gerarPDF() {
+    let responsavelEmpty = responsavelInput.value.trim() === '';
+    if (responsavelEmpty) {
+        responsavelBloco.style.display = 'none';
+    }
+
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF('p', 'mm', 'a4');
+    const ficha = document.getElementById('ficha');
+
+    // Aumentando a escala para 4 para alta qualidade
+    const canvas = await html2canvas(ficha, {
+        scale: 4,   // Aumentar escala = mais nitidez
+        useCORS: true
+    });
+
+    const imgData = canvas.toDataURL('image/png');
+    const imgProps = doc.getImageProperties(imgData);
+    const pdfWidth = doc.internal.pageSize.getWidth();
+    const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+
+    doc.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight, undefined, 'FAST'); // pode trocar 'FAST' por 'SLOW' para compressão melhor
+
+    doc.save('ficha-controle.pdf');
+
+    if (responsavelEmpty) {
+        responsavelBloco.style.display = 'block';
+    }
+}
+  </script>
+
+</body>
+</html>

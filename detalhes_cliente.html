@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Ficha de Controle - Psicologia</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: start;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .ficha {
+      width: 210mm;
+      min-height: 297mm;
+      background: white;
+      padding: 20mm;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .input-underline {
+    display: inline-block;
+    border-bottom: 1px solid #000;
+    min-width: 100px;
+    height: 18px;
+    padding-left: 4px;
+    font-size: 14px;
+}
+
+    h2, h3 {
+      text-align: center;
+      margin: 5px 0;
+    }
+
+    .linha {
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+
+    .linha label {
+      font-weight: bold;
+    }
+
+    .linha span {
+      display: inline-block;
+      border-bottom: 1px solid #00000000;
+      width: 300px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 30px;
+      font-size: 12px;
+    }
+
+    th, td {
+      border: 1px solid #000;
+      padding: 6px;
+      text-align: center;
+      height: 25px;
+    }
+
+    .botoes {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .botoes button {
+      padding: 6px 12px;
+      background: #333;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .botoes button:hover {
+      background: #555;
+    }
+  </style>
+</head>
+<body>
+
+    <header>
+    <h1>Clínica Integra</h1>
+    <p>Cadastro do Paciente</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Início</a>
+    <a href="lista_clientes.html">Lista de Pacientes</a>
+    <a href="novo_cliente.html">Cadastrar Novo Paciente</a>    
+    <a onclick="gerarPDF()">Gerar PDF</a>
+  </nav>
+
+  <div class="container">
+    <div class="ficha">
+      <h2>CLÍNICA PSICOLÓGICA INTEGRA</h2>
+      <h3>FICHA DE CONTROLE DE ATENDIMENTO</h3>
+
+      <section style="margin-top: 30px;">
+                      <div class="linha">
+                  <label>Nome:</label>
+                  <span class="input-underline" id="nomeCliente"></span>
+                  <label style="margin-left: 20px;">CPF:</label>
+                  <span class="input-underline" id="cpfCliente" style="width:150px;"></span>
+              </div>
+
+              <div class="linha">
+                  <label>Nascimento:</label>
+                  <span class="input-underline" id="nascimentoCliente" style="width:150px;"></span>
+
+                  <label>Profissão:</label>
+                  <span class="input-underline" id="profissaoCliente"></span>
+              </div>
+
+              <div class="linha">
+                  <label>Mãe:</label>
+                  <span class="input-underline" id="maeCliente"></span>
+
+                  <label>Pai:</label>
+                  <span class="input-underline" id="paiCliente"></span>
+              </div>
+              <div class="linha">
+                  <label>Celular:</label>
+                  <span class="input-underline" id="celularCliente" style="width:130px;"></span>
+
+                  <label>Endereço:</label>
+                  <span class="input-underline" id="enderecoCliente"></span>
+              </div>
+
+              
+
+              <!-- Contatos Emergência -->
+               <section style="margin-top: 30px;">
+                      <div class="linha">
+                          <label>Contato de Emergência 1:</label>
+                          <span class="input-underline" id="emergencia1Cliente"></span>
+
+                          <label>Telefone:</label>
+                          <span class="input-underline" id="telefoneEmergencia1Cliente" style="width:130px;"></span>
+
+                          <label>Contato de Emergência 2:</label>
+                          <span class="input-underline" id="emergencia2Cliente"></span>
+                      </div>
+                      <div class="linha">
+                          <label>Telefone:</label>
+                          <span class="input-underline" id="telefoneEmergencia2Cliente" style="width:130px;"></span>
+                      </div>
+              </section>
+              <!-- Responsável -->
+               <section style="margin-top: 30px;">
+              <div class="linha">
+                  <label>Responsável:</label>
+                  <span class="input-underline" id="responsavelCliente"></span>
+                  <label style="margin-left: 20px;">CPF:</label>
+                  <span class="input-underline" id="cpfResponsavelCliente" style="width:150px;"></span>
+
+                  <label>Telefone:</label>
+                  <span class="input-underline" id="telResponsavelCliente" style="width:130px;"></span>
+              </div>
+            </section>
+            <section>
+              <div class="linha" style="margin-top: 30px;">
+                <label>Rio Verde</label>
+                <span class="input-underline" id="dataRegistro" style="width:150px;"></span>
+              </div>
+
+              <div class="linha" style="margin-top: 20px;">
+                <label>Psicólogo(a):</label>
+                <span class="input-underline" id="psicologoCliente" style="width: 300px;"></span>
+              </div>
+            </section>
+      </section>
+
+      <h3>Sessões</h3>
+      <table id="tabelaSessoes">
+        <thead>
+          <tr>
+            <th>Nº Sessão</th>
+            <th>Data da Sessão</th>
+            <th>Hora da Sessão</th>
+            <th>Pagamento (Dinheiro – Convênio – CH. Nº)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Sessões serão inseridas aqui -->
+        </tbody>
+      </table>
+
+      <div class="botoes">
+        <button onclick="adicionarSessao()">Adicionar Sessão</button>
+      </div>
+
+    </div>
+  </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script>
+    let cliente = {};
+    let clienteIndex;
+    let clientes = [];
+
+   function carregarCliente() {
+  clienteIndex = localStorage.getItem('clienteSelecionado');
+  clientes = JSON.parse(localStorage.getItem('clientes')) || [];
+  cliente = clientes[clienteIndex];
+
+  if (!cliente.sessoes) cliente.sessoes = []; // garante array de sessões
+
+  document.getElementById('nomeCliente').textContent = cliente.nome;
+  document.getElementById('cpfCliente').textContent = cliente.cpf;
+  document.getElementById('nascimentoCliente').textContent = cliente.nascimento;
+  document.getElementById('profissaoCliente').textContent = cliente.profissao;
+  document.getElementById('maeCliente').textContent = cliente.mae;
+  document.getElementById('paiCliente').textContent = cliente.pai;
+  document.getElementById('enderecoCliente').textContent = cliente.endereco;
+  document.getElementById('celularCliente').textContent = cliente.celular;
+  document.getElementById('emergencia1Cliente').textContent = cliente.emergencia1;
+  document.getElementById('telefoneEmergencia1Cliente').textContent = cliente.telefoneEmergencia1;
+  document.getElementById('emergencia2Cliente').textContent = cliente.emergencia2;
+  document.getElementById('telefoneEmergencia2Cliente').textContent = cliente.telefoneEmergencia2;
+  document.getElementById('responsavelCliente').textContent = cliente.responsavel;
+  document.getElementById('cpfResponsavelCliente').textContent = cliente.cpfResponsavel;
+  document.getElementById('telResponsavelCliente').textContent = cliente.telResponsavel;
+  document.getElementById('dataRegistro').textContent = cliente.dataRegistro || obterDataAtual();
+  document.getElementById('psicologoCliente').textContent = cliente.psicologo || '';
+
+  atualizarTabelaSessoes();
+}
+window.onload = carregarCliente;
+
+    function obterDataAtual() {
+      const hoje = new Date();
+      const dia = String(hoje.getDate()).padStart(2, '0');
+      const mes = String(hoje.getMonth() + 1).padStart(2, '0');
+      const ano = hoje.getFullYear();
+      return `${dia}/${mes}/${ano}`;
+    }
+
+    function adicionarSessao() {
+      const numeroSessao = cliente.sessoes.length + 1;
+      const dataSessao = prompt("Data da Sessão (DD/MM/AAAA):");
+      const horaSessao = prompt("Hora da Sessão (HH:MM):");
+      const pagamento = prompt("Pagamento (Dinheiro – Convênio – CH. Nº):");
+
+      if (dataSessao && horaSessao && pagamento) {
+        cliente.sessoes.push({
+          numero: numeroSessao,
+          data: dataSessao,
+          hora: horaSessao,
+          pagamento: pagamento
+        });
+        salvarCliente();
+        atualizarTabelaSessoes();
+      }
+    }
+
+    function atualizarTabelaSessoes() {
+      const tabela = document.getElementById('tabelaSessoes').querySelector('tbody');
+      tabela.innerHTML = '';
+
+      cliente.sessoes.forEach(sessao => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${sessao.numero}</td>
+          <td>${sessao.data}</td>
+          <td>${sessao.hora}</td>
+          <td>${sessao.pagamento}</td>
+        `;
+        tabela.appendChild(row);
+      });
+    }
+
+    function salvarCliente() {
+      clientes[clienteIndex] = cliente;
+      localStorage.setItem('clientes', JSON.stringify(clientes));
+    }
+    async function gerarPDF() {
+  const { jsPDF } = window.jspdf;
+
+  const ficha = document.querySelector('.ficha');
+
+  // Converte a ficha em imagem
+  const canvas = await html2canvas(ficha, {
+    scale: 2, // melhora a resolução
+    useCORS: true
+  });
+
+  const imgData = canvas.toDataURL('image/png');
+  const pdf = new jsPDF('p', 'mm', 'a4');
+
+  const imgWidth = 210; // largura A4 em mm
+  const pageHeight = 297; // altura A4 em mm
+  const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+  let heightLeft = imgHeight;
+  let position = 0;
+
+  // Primeira página
+  pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+  heightLeft -= pageHeight;
+
+  // Se ultrapassar 1 página, cria as próximas
+  while (heightLeft > 0) {
+    position = heightLeft - imgHeight;
+    pdf.addPage();
+    pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+    heightLeft -= pageHeight;
+  }
+
+  // Salva com o nome do cliente
+  const nomeCliente = cliente?.nome || "ficha_paciente";
+  pdf.save(`${nomeCliente}.pdf`);
+}
+
+
+    carregarCliente();
+  </script>
+
+</body>
+</html>

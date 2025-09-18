@@ -1,0 +1,47 @@
+    :root {
+      --primary: #0b3d91;
+      --secondary: #1d5fc4;
+      --light: #f4f6f9;
+      --white: #fff;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #c0d3f0;
+      color: #333;
+      background: linear-gradient(rgba(191, 211, 223, 0.527), rgba(208, 234, 255, 0.596));
+      
+    }
+
+    header {
+      background: var(--primary);
+      color: var(--white);
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+    }
+
+    nav {
+      background: var(--secondary);
+      padding: 10px;
+      text-align: center;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+      transition: 0.3s;
+      padding: 6px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    nav a:hover {
+      background: var(--primary);
+    }

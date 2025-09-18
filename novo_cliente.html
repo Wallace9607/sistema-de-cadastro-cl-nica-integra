@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Novo Cliente - Clínica Integra</title>
+  <link rel="stylesheet" href="style.css">
+    <style>
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      background: var(--white);
+      padding: 20px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    section{
+      margin: 30px 0;
+    }
+
+    h2 {
+      text-align: center;
+      color: var(--primary);
+      margin-bottom: 25px;
+    }
+
+    .linha {
+      margin: 13px 0;
+      font-size: 14px;
+    }
+
+    .linha label {
+      font-weight: bold;
+      margin: 10px;
+      min-width: 180px;
+    }
+
+    .input-underline {
+      border-radius: 5px;
+      border: 1px solid #333;
+      outline: none;
+      font-size: 14px;
+      padding: 4px 6px;
+      background: transparent;
+      min-width: 250px;
+    }
+
+    fieldset {
+      border: 1px solid #aaa;
+      border-radius: 6px;
+      padding: 15px;
+      margin-top: 15px;
+    }
+
+    fieldset legend {
+      font-weight: bold;
+      color: #000000;
+    }
+
+    .linha-endereco {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .linha-endereco label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+    }
+
+    .linha-endereco input {
+      padding: 3px 5px;
+      border: 1px solid #000000;
+      border-radius: 4px;
+      min-width: 120px;
+    }
+
+    .botoes {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .botoes button {
+      padding: 10px 20px;
+      background: var(--secondary);
+      color: var(--white);
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .botoes button:hover {
+      background: var(--primary);
+    }
+
+    footer {
+      background: var(--primary);
+      color: var(--white);
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Clínica Integra</h1>
+    <p>Cadastro de Novo Paciente</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Início</a>
+    <a href="lista_clientes.html">Lista de Pacientes</a>
+    <a href="ficha.html">Ficha em Branco</a>
+  </nav>
+
+  <div class="container">
+    <h2>Formulário de Cadastro</h2>
+
+    <section>
+      <fieldset>
+        <legend>Informações do Pessoais</legend>
+        <div class="linha">
+          <label>Nome:</label><input type="text" id="nome" class="input-underline">
+          <label style="margin-left: 10px;">CPF:</label><input type="text" id="cpf" class="input-underline">
+        </div>
+        <div class="linha">
+          <label>Nascimento:</label><input type="date" id="nascimento" class="input-underline"   style="min-width: 38px;">
+          <label>Profissão:</label><input type="text" id="profissao" class="input-underline">
+          <label>Celular:</label><input type="text" id="celular" class="input-underline"  style="min-width: 40px;">
+        </div>
+        <div class="linha">
+          <label>Mãe:</label><input type="text" id="mae" class="input-underline">
+          <label>Pai:</label><input type="text" id="pai" class="input-underline">
+        </div>
+        
+      </fieldset>
+  </section>
+
+    <section>
+      <fieldset class="endereco">
+        <legend>Endereço</legend>
+        <div class="linha-endereco">
+          <label>CEP:<input type="text" id="cep"></label>
+          <label>Município:<input type="text" id="municipio"></label>
+          <label>UF:<input type="text" id="uf" maxlength="2"></label>
+        </div>
+        <div class="linha-endereco">
+          <label>Logradouro:<input type="text" id="logradouro"></label>
+          <label>Número:<input type="text" id="numero"></label>
+          <label>Bairro:<input type="text" id="bairro"></label>
+          <label>Complemento:<input type="text" id="complemento"></label>
+        </div>
+      </fieldset>
+    </section>
+
+    <section>
+      <fieldset>
+        <legend>Contatos de Emergencia</legend>
+      <div class="linha">
+        <label>Contato Emergência 1:</label><input type="text" id="emergencia1" class="input-underline">
+        <label>Telefone:</label><input type="text" id="telefoneEmergencia1" class="input-underline">
+      </div>
+      <div class="linha">
+        <label>Contato Emergência 2:</label><input type="text" id="emergencia2" class="input-underline">
+        <label>Telefone:</label><input type="text" id="telefoneEmergencia2" class="input-underline">
+      </div>
+    </fieldset>
+    </section>
+
+    <section>
+      <fieldset>
+        <legend>Informações do Responsavel</legend>
+        <div class="linha"><label>Responsável:</label><input type="text" id="responsavel" class="input-underline">
+          <label>CPF Responsável:</label><input type="text" id="cpfResponsavel" class="input-underline">
+        </div>
+        <div class="linha"><label>Tel. Responsável:</label><input type="text" id="telResponsavel" class="input-underline"></div>
+      </fieldset>
+    </section>
+
+    <section>
+      <fieldset>
+        <div class="linha">
+          <label>Psicólogo(a):</label><input type="text" id="psicologo" class="input-underline">
+          <label>Data de Registro:</label><input type="text" id="dataRegistro" class="input-underline" readonly>
+        </div>
+      </fieldset>
+    </section>
+
+    <div class="botoes">
+      <button onclick="salvarCliente()">Salvar</button>
+      <button onclick="window.location.href='lista_clientes.html'">Cancelar</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Clínica Integra - Todos os direitos reservados</p>
+  </footer>
+  <script>
+    function salvarCliente() {
+     let logradouro = document.getElementById('logradouro').value.trim();
+      let numero = document.getElementById('numero').value.trim();
+      let bairro = document.getElementById('bairro').value.trim();
+      let municipio = document.getElementById('municipio').value.trim();
+      let uf = document.getElementById('uf').value.trim();
+      let cep = document.getElementById('cep').value.trim();
+      let complemento = document.getElementById('complemento').value.trim();
+
+      let enderecoCompleto = logradouro;
+
+      if (numero) {
+        enderecoCompleto += `, ${numero}`;
+      }
+
+      if (bairro) {
+        enderecoCompleto += ` - ${bairro}`;
+      }
+
+      if (municipio && uf) {
+        enderecoCompleto += `, ${municipio} - ${uf}`;
+      }
+
+      if (cep) {
+        enderecoCompleto += `, CEP: ${cep}`;
+      }
+
+      if (complemento) {
+        enderecoCompleto += `, Complemento: ${complemento}`;
+      }
+      const cliente = {
+        nome: document.getElementById('nome').value,
+        cpf: document.getElementById('cpf').value,
+        nascimento: document.getElementById('nascimento').value,
+        profissao: document.getElementById('profissao').value,
+        mae: document.getElementById('mae').value,
+        pai: document.getElementById('pai').value,     
+        celular: document.getElementById('celular').value,
+        endereco: enderecoCompleto,
+        emergencia1: document.getElementById('emergencia1').value,
+        telefoneEmergencia1: document.getElementById('telefoneEmergencia1').value,
+        emergencia2: document.getElementById('emergencia2').value,
+        telefoneEmergencia2: document.getElementById('telefoneEmergencia2').value,
+        responsavel: document.getElementById('responsavel').value,
+        cpfResponsavel: document.getElementById('cpfResponsavel').value,
+        telResponsavel: document.getElementById('telResponsavel').value,
+        psicologo: document.getElementById('psicologo').value,
+        dataRegistro: document.getElementById('dataRegistro').value,
+        sessoes: []
+      };
+
+      const clientes = JSON.parse(localStorage.getItem('clientes')) || [];
+      clientes.push(cliente);
+      localStorage.setItem('clientes', JSON.stringify(clientes));
+      window.location.href = 'lista_clientes.html';
+    }
+
+    // Preencher data de registro automaticamente
+    const hoje = new Date();
+    const dia = String(hoje.getDate()).padStart(2, '0');
+    const mes = String(hoje.getMonth() + 1).padStart(2, '0');
+    const ano = hoje.getFullYear();
+    const dataFormatada = `${dia}/${mes}/${ano}`;
+    document.getElementById('dataRegistro').value = dataFormatada;
+
+    // CEP Automático
+    document.getElementById('cep').addEventListener('blur', function () {
+      const cep = this.value.replace(/\D/g, '');
+      if (cep.length !== 8) {
+        alert('CEP inválido!');
+        return;
+      }
+
+      fetch(`https://viacep.com.br/ws/${cep}/json/`)
+        .then(response => response.json())
+        .then(dados => {
+          if (dados.erro) {
+            alert('CEP não encontrado!');
+            return;
+          }
+          document.getElementById('logradouro').value = dados.logradouro || '';
+          document.getElementById('bairro').value = dados.bairro || '';
+          document.getElementById('municipio').value = dados.localidade || '';
+          document.getElementById('uf').value = dados.uf || '';
+        })
+        .catch(error => {
+          console.error('Erro ao buscar CEP:', error);
+          alert('Erro ao buscar o endereço. Tente novamente.');
+        });
+    });
+  </script>
+
+</body>
+</html>
